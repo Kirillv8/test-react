@@ -6,9 +6,12 @@ import { getMoviesApi } from "@shared/api/movies";
 import "@pages/main/ui/mainPage.css";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+const MAX_TMDB_PAGES = 500;
 
 const MainPage = () => {
   const [movies, setMovies] = useState([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -20,9 +23,11 @@ const MainPage = () => {
       setError("");
 
       try {
-        const data = await getMoviesApi({ page: 1 });
+        const data = await getMoviesApi({ page });
         if (isMounted) {
           setMovies(Array.isArray(data?.results) ? data.results : []);
+          const apiTotalPages = Number(data?.total_pages) || 1;
+          setTotalPages(Math.min(apiTotalPages, MAX_TMDB_PAGES));
         }
       } catch (err) {
         if (isMounted) {
@@ -40,7 +45,13 @@ const MainPage = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [page]);
+
+  const handlePageChange = (nextPage) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === page) return;
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="main-page">
@@ -103,7 +114,11 @@ const MainPage = () => {
             }}
           >
             <div style={{ marginLeft: "0", textAlign: "left" }}>
-              <Pagination />
+              <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
             </div>
           </div>
         </main>
