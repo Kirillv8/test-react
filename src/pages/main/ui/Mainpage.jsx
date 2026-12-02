@@ -25,7 +25,7 @@ const MainPage = () => {
         </aside>
         <main className="main-page__content">
           <div className="movies-grid-placeholder">
-            {/* Сюда мы позже добавим карточки фильмов */}
+            {/* Сюда мы позже добавлю карточки фильмов */}
             <h1
             // style={{ color: "white", textAlign: "center", marginTop: "50px" }}
             >
