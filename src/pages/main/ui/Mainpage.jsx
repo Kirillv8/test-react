@@ -1,21 +1,47 @@
+import { useEffect, useState } from "react";
 import Header from "@widgets/header/ui/Header";
 import Filters from "@widgets/filters/ui/Filters";
 import Pagination from "@shared/ui/pagination/Pagination";
+import { getMoviesApi } from "@shared/api/movies";
 import "@pages/main/ui/mainPage.css";
 
-// import { useEffect } from "react";
-// import { genres } from "@shared/api/genres.js";
+const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 const MainPage = () => {
-  // useEffect(() => {
-  //   genres()
-  //     .then((data) => {
-  //       console.log("Получены данные", data);
-  //     })
-  //     .catch((error) => {
-  //       console.log("Промис отработал с ошибкой", error);
-  //     });
-  // }, []);
+  const [movies, setMovies] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadMovies = async () => {
+      setIsLoading(true);
+      setError("");
+
+      try {
+        const data = await getMoviesApi({ page: 1 });
+        if (isMounted) {
+          setMovies(Array.isArray(data?.results) ? data.results : []);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || "Не удалось загрузить фильмы");
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadMovies();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="main-page">
       <Header />
@@ -24,14 +50,50 @@ const MainPage = () => {
           <Filters />
         </aside>
         <main className="main-page__content">
-          <div className="movies-grid-placeholder">
-            {/* Сюда мы позже добавлю карточки фильмов */}
-            <h1
-            // style={{ color: "white", textAlign: "center", marginTop: "50px" }}
-            >
-              Список фильмов скоро появится...
-            </h1>
+          <div className="movies-grid">
+            {isLoading &&
+              Array.from({ length: 8 }).map((_, idx) => (
+                <div key={idx} className="movie-card movie-card--skeleton">
+                  <div className="skeleton-box skeleton-poster" />
+                  <div className="skeleton-box skeleton-title" />
+                  <div className="skeleton-box skeleton-meta" />
+                </div>
+              ))}
+
+            {error && <p style={{ color: "#ff6b6b" }}>Ошибка: {error}</p>}
+
+            {!isLoading && !error && movies.length === 0 && (
+              <p style={{ color: "white" }}>Фильмы не найдены.</p>
+            )}
+
+            {!isLoading &&
+              !error &&
+              movies.map((movie) => (
+                <article key={movie.id} className="movie-card">
+                  {movie.poster_path ? (
+                    <img
+                      src={`${IMAGE_BASE_URL}${movie.poster_path}`}
+                      alt={movie.title || movie.original_title}
+                      style={{
+                        width: "100%",
+                        borderRadius: "8px",
+                        display: "block",
+                      }}
+                    />
+                  ) : null}
+                  <h3 style={{ color: "white", marginTop: "8px" }}>
+                    {movie.title || movie.original_title}
+                  </h3>
+                  {movie.release_date && (
+                    <p style={{ color: "#aaa", fontSize: "14px" }}>
+                      {movie.release_date.slice(0, 4)} • ★{" "}
+                      {Number(movie.vote_average || 0).toFixed(1)}
+                    </p>
+                  )}
+                </article>
+              ))}
           </div>
+
           <div
             className="main-page__pagination"
             style={{

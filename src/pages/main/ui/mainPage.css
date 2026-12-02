@@ -7,6 +7,7 @@
 
 .main-page__layout {
   display: flex;
+  align-items: flex-start;
   flex: 1;
 }
 
@@ -18,11 +19,35 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
   padding: 20px;
+  min-width: 0;
 }
 
-.movies-grid-placeholder {
-  flex: 1;
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: #23253d;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
 }
 
 .main-page__pagination {
@@ -30,4 +55,155 @@
   margin-top: auto;
   padding: 20px 0;
   width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .movies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.movie-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #23253d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px;
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(76, 175, 80, 0.55);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(76, 175, 80, 0.14);
+}
+
+.movie-card img {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.movie-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Лёгкий каскад появления первых карточек */
+.movie-card:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.movie-card:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.movie-card:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.movie-card:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.movie-card:nth-child(6) {
+  animation-delay: 0.2s;
+}
+.movie-card:nth-child(7) {
+  animation-delay: 0.24s;
+}
+.movie-card:nth-child(8) {
+  animation-delay: 0.28s;
+}
+
+/* Скелетон-загрузка */
+.movie-card--skeleton {
+  pointer-events: none;
+}
+
+.skeleton-box {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.skeleton-title {
+  height: 18px;
+  width: 80%;
+  margin-top: 10px;
+}
+
+.skeleton-meta {
+  height: 14px;
+  width: 45%;
+  margin-top: 8px;
+}
+
+/* Плавная анимация кнопок пагинации */
+.pagination-btn {
+  transition:
+    transform 0.2s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.2s ease;
+}
+
+.pagination-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pagination-btn:active {
+  transform: scale(0.94);
+}
+
+.pagination-btn.active {
+  box-shadow: 0 0 14px rgba(76, 175, 80, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card,
+  .movie-card img,
+  .skeleton-box,
+  .pagination-btn {
+    animation: none !important;
+    transition: none !important;
+  }
 }
