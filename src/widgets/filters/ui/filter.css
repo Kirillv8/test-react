@@ -20,39 +20,57 @@
 }
 
 .filters__select {
-  padding: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background-color: #23253d;
+  color: #fff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.filters__select:hover {
+  border-color: rgba(76, 175, 80, 0.65);
+}
+
+.filters__select:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.22);
 }
 
 .container-btn {
   margin-left: 50px;
 }
+
 .btn {
   margin-top: 25px;
   width: 60px;
   height: 30px;
-  color: aliceblue;
-  padding: auto;
   background-color: #4caf50;
   color: white;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  transition: background-color 0.3s ease, transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
   font-size: 10px;
 }
 
 .btn:hover {
   background-color: #43a047;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.35);
+  transform: translateY(-2px) scale(1.06);
 }
 
 .btn:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 label {
@@ -60,6 +78,17 @@ label {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+label:hover {
+  transform: translateX(4px);
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
 input[type="checkbox"] {
@@ -68,6 +97,12 @@ input[type="checkbox"] {
   margin: 0;
   vertical-align: middle;
   accent-color: #4caf50;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+  transform: scale(1.1);
 }
 
 .filters__genres label {
