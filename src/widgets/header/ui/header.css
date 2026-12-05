@@ -22,7 +22,9 @@
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  transition: background-color 0.3s ease, transform 0.3s ease,
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
     box-shadow 0.3s ease;
   font-size: 10px;
 }
@@ -35,4 +37,45 @@
 
 .header-logo-btn:active {
   transform: scale(0.95);
+}
+
+/* ===== Адаптивность ===== */
+
+/* Планшеты и телефоны */
+@media (max-width: 768px) {
+  .header {
+    align-items: center;
+    padding: 12px 0;
+  }
+
+  .header-logo {
+    margin-left: 16px;
+    font-size: 1.5rem;
+  }
+
+  .header-logo-btn {
+    width: auto;
+    height: auto;
+    margin: 0 16px 0 0;
+    padding: 10px 16px;
+  }
+}
+
+/* Узкие телефоны */
+@media (max-width: 480px) {
+  .header-logo {
+    margin-left: 12px;
+    font-size: 1.25rem;
+  }
+
+  .header-logo-btn {
+    margin-right: 12px;
+    padding: 8px 12px;
+  }
+}
+
+@media (hover: none) {
+  .header-logo-btn:hover {
+    transform: none;
+  }
 }
